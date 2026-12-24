@@ -6,7 +6,7 @@
   <h3>Claude Code</h3>
   <pre>claude mcp add --transport http django-admin {{ mcp_url }} --header "Authorization: Bearer {{ plaintext }}"</pre>
   <h3>Claude Desktop</h3>
-  <p>Claude Desktop ходит к удалённым коннекторам из облака Anthropic, а этот сервер доступен только через VPN.
+  <p>Claude Desktop ходит к удалённым коннекторам из облака Anthropic и не увидит сервер в закрытой сети.
   Поэтому Desktop запускает у вас локальный мост{% if bridge_url %}: <a href="{{ bridge_url }}">скачайте mcp_bridge.py</a>{% endif %},
   укажите путь к нему вместо /ABSOLUTE/PATH/TO и добавьте блок в claude_desktop_config.json
   (Settings → Developer → Edit Config), затем перезапустите Claude Desktop.</p>

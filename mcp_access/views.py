@@ -54,7 +54,7 @@ def visible_tools(request):
         if key == model_name:
             yield from tools
             continue
-        # Descriptions name sibling tools ("Use describe_card ...") and also fields such as company_card.
+        # Descriptions name sibling tools ("Use describe_contact ...") and also fields such as main_contact.
         operations = "|".join(tool.name.removesuffix(f"_{model_name}") for tool in tools)
         tool_name = re.compile(rf"\b({operations})_{model_name}\b")
         for tool in tools:
