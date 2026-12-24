@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "django-mcp-access"
+version = "0.1.0"
+description = "Read-only MCP over Django admin: personal tokens, models and fields chosen in settings"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = [
+    "django>=5.2",
+    # Exact: the package relies on internals (MCPAdminMixin._registered_models, handlers.base).
+    "django-admin-mcp==0.12.0",
+    # django-admin-mcp 0.12.0 declares 2.7, but its responses raise TypeError below 2.11.
+    "pydantic>=2.11",
+]
+
+[project.optional-dependencies]
+dev = ["ruff"]
+
+[tool.setuptools]
+packages = ["mcp_access"]
+
+[tool.setuptools.package-data]
+mcp_access = ["templates/mcp_access/*.html"]
+
+[tool.ruff]
+line-length = 120
+exclude = ["migrations"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "C4", "UP"]

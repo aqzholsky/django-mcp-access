@@ -1,0 +1,23 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+{% if plaintext %}
+  <p><strong>Скопируйте токен сейчас, больше он не покажется:</strong></p>
+  <pre>{{ plaintext }}</pre>
+  <h3>Claude Code</h3>
+  <pre>claude mcp add --transport http django-admin {{ mcp_url }} --header "Authorization: Bearer {{ plaintext }}"</pre>
+  <h3>Claude Desktop</h3>
+  <p>Claude Desktop ходит к удалённым коннекторам из облака Anthropic, а этот сервер доступен только через VPN.
+  Поэтому Desktop запускает у вас локальный мост{% if bridge_url %}: <a href="{{ bridge_url }}">скачайте mcp_bridge.py</a>{% endif %},
+  укажите путь к нему вместо /ABSOLUTE/PATH/TO и добавьте блок в claude_desktop_config.json
+  (Settings → Developer → Edit Config), затем перезапустите Claude Desktop.</p>
+  <pre>{{ desktop_config }}</pre>
+{% elif token %}
+  <p>Токен действует до {{ token.expires_at }}. Последнее использование: {{ token.last_used_at|default:"ещё не было" }}.</p>
+{% else %}
+  <p>Токена пока нет.</p>
+{% endif %}
+<form method="post">{% csrf_token %}
+  <button class="button" name="action" value="issue">Выпустить новый токен</button>
+  {% if token %}<button class="button" name="action" value="revoke">Отозвать</button>{% endif %}
+</form>
+{% endblock %}
